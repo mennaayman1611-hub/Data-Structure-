@@ -1,11 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.constants;
 
 public class ProductHashTable {
-   
+
     private HashNode[] table;
     private int count;
 
@@ -27,6 +23,16 @@ public class ProductHashTable {
             return;
         }
         int idx = hash(p.getProductId());
+        HashNode curr = table[idx];
+
+        while (curr != null) {
+            if (curr.product != null && curr.product.getProductId() == p.getProductId()) {
+                curr.product = p;
+                return;
+            }
+            curr = curr.next;
+        }
+
         HashNode newNode = new HashNode(p);
         newNode.next = table[idx];
         table[idx] = newNode;
